@@ -13,11 +13,15 @@ LINE = "SOL lowest $53.10 \u2014 retests the Dec 5 low $53.32 as the -30% month 
 MIN_CHARS = 1
 MAX_CHARS = 180
 
-def main():
+def validate(line):
     # Gate guard: fail fast if the line falls outside the accepted length.
-    assert MIN_CHARS <= len(LINE) <= MAX_CHARS, (
-        f"line is {len(LINE)} chars, gate is {MIN_CHARS}-{MAX_CHARS}"
+    assert MIN_CHARS <= len(line) <= MAX_CHARS, (
+        f"line is {len(line)} chars, gate is {MIN_CHARS}-{MAX_CHARS}"
     )
+
+
+def main():
+    validate(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
